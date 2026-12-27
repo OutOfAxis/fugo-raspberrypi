@@ -3,14 +3,14 @@
     {
       "name": "Fugo One",
       "description": "Fugo One is an all-in-one solution to power all of your Digital Signage needs. It comes bundled with our Fugo Player, which turns screens into powerful messengers with Fugo's user-friendly platform for streamlining design, deployment, and updates.",
-      "url": "https://fugo.ai/compressed/os.img.xz",
+      "url": "https://github.com/OutOfAxis/fugo-raspberrypi/releases/download/2.2.0/fugo-raspberry.zip",
       "icon": "https://www.fugo.ai/static/fugo-logo-light-72062566c947f61c44236f1e70bf0bd6.svg",
       "website": "https://fugo.ai",
-      "release_date": "2025-08-29",
-      "extract_size": 4294967296,
-      "extract_sha256": "ef1c726f03b91d81d432646c304b52d546814dec2acf173b2d218db259e8e52f",
-      "image_download_size": 1073741824,
-      "image_download_sha256": "863848ed058779d4603009e63d221b532549df1c58290c6a035bb5217922dac1",
+      "release_date": "2025-02-14",
+      "extract_size": 4228908032,
+      "extract_sha256": "814e8013e42aa670f9576c6eb58a304d7c9e847fb0df7a8564154f9578566f20",
+      "image_download_size": 1559483010,
+      "image_download_sha256": "007d909278fc9c2ec3e20e9de6aa4c9da66b5d2ba5a10ea7293ebc72e59eb5bd",
       "devices": [
         "pi5-64bit",
         "pi5-32bit",
@@ -18,11 +18,10 @@
         "pi4-32bit",
         "pi3-64bit",
         "pi3-32bit",
-        "pi2-64bit",
         "pi2-32bit"
       ],
       "init_format": "systemd",
-      "architecture": "arm64"
+      "architecture": "armhf"
     }
   ]
 }
