@@ -3,7 +3,7 @@
 The Fugo image for Raspberry Pi, and its entry in Raspberry Pi Imager.
 
 - The image is the `fugo-raspberry.zip` file attached to each [release](https://github.com/OutOfAxis/fugo-raspberrypi/releases).
-- `os-sublist.json` is the "Fugo One" entry that Raspberry Pi Imager shows under **Freemium and paid-for OS > Digital signage OS**. Raspberry Pi keeps its own copy of this file in [its catalogue](https://downloads.raspberrypi.com/os_list_imagingutility_v4.json), and that copy changes some time after `main` does.
+- `os-sublist.json` is the "Fugo One" entry that Raspberry Pi Imager shows under **Freemium and paid-for OS > Digital signage OS**. Raspberry Pi keeps its own copy of this file in [its catalog](https://downloads.raspberrypi.com/os_list_imagingutility_v4.json), and that copy changes some time after `main` does.
 - `fugo-icon.png` is the 40×40 icon that the entry links to.
 
 ## Release a new image
@@ -31,8 +31,8 @@ The Fugo image for Raspberry Pi, and its entry in Raspberry Pi Imager.
 | When | What it checks |
 | :- | :- |
 | Pull request, push to `main` | The fields are present, the download link returns the declared number of bytes, the icon is a file in this repository, and the image matches both sizes and both hashes. |
-| Every Monday, or a manual run | The download and icon links still work, every `devices` tag belongs to a board Imager knows, and Raspberry Pi's catalogue has the same link, sizes and hashes as `os-sublist.json`. |
+| Every Monday, or a manual run | The download and icon links still work, every `devices` tag belongs to a board Imager knows, and Raspberry Pi's catalog has the same link, sizes and hashes as `os-sublist.json`. |
 
-Run it yourself with `scripts/check-imager-entry.sh`, and add `--full` or `--catalogue` for the two heavier checks.
+Run it yourself with `scripts/check-imager-entry.sh`, and add `--full` or `--catalog` for the two heavier checks.
 
 GitHub turns off the Monday run after 60 days without a commit to this repository. Turn it back on under **Actions > Check Imager entry**.

@@ -31,9 +31,9 @@ jobs:
         if: github.event_name != 'schedule'
         run: scripts/check-imager-entry.sh --full
 
-      # Raspberry Pi's catalogue holds its own copy of the entry, which only changes
+      # Raspberry Pi's catalog holds its own copy of the entry, which only changes
       # some time after a merge here, so a pull request that edits the entry would
       # always fail this comparison.
-      - name: Check the entry against Raspberry Pi's catalogue
+      - name: Check the entry against Raspberry Pi's catalog
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: scripts/check-imager-entry.sh --catalogue
+        run: scripts/check-imager-entry.sh --catalog

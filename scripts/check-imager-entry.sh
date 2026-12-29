@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-USAGE="Usage: scripts/check-imager-entry.sh [--full] [--catalogue]
+USAGE="Usage: scripts/check-imager-entry.sh [--full] [--catalog]
 
 Checks every entry in os-sublist.json. With no option it checks the fields, the
 download link and its size, and the icon file.
 
   --full       Also download each image and compare both sizes and both hashes.
-  --catalogue  Also compare each entry with Raspberry Pi's published catalogue,
+  --catalog  Also compare each entry with Raspberry Pi's published catalog,
                and fetch the icon over HTTP."
 
 SUBLIST="$(cd "$(dirname "$0")/.." && pwd)/os-sublist.json"
 REPO_ROOT="$(dirname "$SUBLIST")"
-CATALOGUE_URL="https://downloads.raspberrypi.com/os_list_imagingutility_v4.json"
+CATALOG_URL="https://downloads.raspberrypi.com/os_list_imagingutility_v4.json"
 ICON_URL_PREFIX="https://raw.githubusercontent.com/OutOfAxis/fugo-raspberrypi/main/"
 REQUIRED_FIELDS="name description url icon release_date extract_size extract_sha256 image_download_size image_download_sha256"
-COMPARED_WITH_CATALOGUE="url extract_size extract_sha256 image_download_size image_download_sha256"
+COMPARED_WITH_CATALOG="url extract_size extract_sha256 image_download_size image_download_sha256"
 
 full=false
-catalogue=false
+catalog=false
 for arg in "$@"; do
   case "$arg" in
     --full) full=true ;;
-    --catalogue) catalogue=true ;;
+    --catalog) catalog=true ;;
     -h | --help)
       echo "$USAGE"
       exit 0
@@ -70,8 +70,8 @@ if ! jq -e '.os_list | type == "array" and length > 0' "$SUBLIST" >/dev/null; th
   exit 1
 fi
 
-if $catalogue; then
-  curl -fsSL --retry 3 -o "$workdir/catalogue.json" "$CATALOGUE_URL"
+if $catalog; then
+  curl -fsSL --retry 3 -o "$workdir/catalog.json" "$CATALOG_URL"
 fi
 
 entry_count="$(jq '.os_list | length' "$SUBLIST")"
@@ -141,31 +141,31 @@ for ((i = 0; i < entry_count; i++)); do
     fi
   fi
 
-  if $catalogue; then
+  if $catalog; then
     if [[ "$icon" == https://* ]] && [[ "$(curl -sIL --retry 3 -o /dev/null -w '%{http_code}' "$icon")" != 200 ]]; then
       problem "icon does not return HTTP 200: $icon"
     fi
 
-    unknown_tags="$(jq -r --argjson i "$i" --slurpfile cat "$workdir/catalogue.json" \
+    unknown_tags="$(jq -r --argjson i "$i" --slurpfile cat "$workdir/catalog.json" \
       '(.os_list[$i].devices // []) - [$cat[0].imager.devices[].tags[]] | join(", ")' "$SUBLIST")"
     if [[ -n "$unknown_tags" ]]; then
-      problem "devices lists tags that no board in the catalogue has: $unknown_tags"
+      problem "devices lists tags that no board in the catalog has: $unknown_tags"
     else
-      ok "every devices tag belongs to a board in the catalogue"
+      ok "every devices tag belongs to a board in the catalog"
     fi
 
     jq --arg name "$name" '[.. | objects | select(has("url") and .name == $name)]' \
-      "$workdir/catalogue.json" >"$workdir/listed.json"
+      "$workdir/catalog.json" >"$workdir/listed.json"
     if [[ "$(jq 'length' "$workdir/listed.json")" == 0 ]]; then
-      problem "Raspberry Pi's catalogue has no \"$name\" entry"
+      problem "Raspberry Pi's catalog has no \"$name\" entry"
     else
-      for compared in $COMPARED_WITH_CATALOGUE; do
+      for compared in $COMPARED_WITH_CATALOG; do
         ours="$(field "$compared")"
         theirs="$(jq -r --arg f "$compared" '.[0][$f] // empty' "$workdir/listed.json")"
         if [[ "$ours" == "$theirs" ]]; then
-          ok "catalogue has the same $compared"
+          ok "catalog has the same $compared"
         else
-          problem "catalogue has $compared = $theirs, os-sublist.json has $ours"
+          problem "catalog has $compared = $theirs, os-sublist.json has $ours"
         fi
       done
     fi
