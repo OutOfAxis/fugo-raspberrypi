@@ -4,7 +4,7 @@
       "name": "Fugo One",
       "description": "Fugo One is an all-in-one solution to power all of your Digital Signage needs. It comes bundled with our Fugo Player, which turns screens into powerful messengers with Fugo's user-friendly platform for streamlining design, deployment, and updates.",
       "url": "https://github.com/OutOfAxis/fugo-raspberrypi/releases/download/2.2.0/fugo-raspberry.zip",
-      "icon": "https://www.fugo.ai/static/fugo-logo-light-72062566c947f61c44236f1e70bf0bd6.svg",
+      "icon": "https://raw.githubusercontent.com/OutOfAxis/fugo-raspberrypi/main/fugo-icon.png",
       "website": "https://fugo.ai",
       "release_date": "2025-02-14",
       "extract_size": 4228908032,
